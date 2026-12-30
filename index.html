@@ -114,7 +114,9 @@ button,input{font-family:inherit}button{cursor:pointer}
 .rigging{position:relative;width:100cqw;padding-top:8.500cqw}
 .rod{position:absolute;z-index:0;left:-4.500cqw;width:21cqw;height:auto;filter:drop-shadow(0 .35cqw .3cqw #6b451d40)}
 .teal{position:absolute;z-index:3;left:53.500%;top:8.500cqw;transform:translate(-50%,-60%);box-sizing:border-box;width:51cqw;height:12.600cqw;margin:0;padding-bottom:.35cqw;display:grid;place-items:center;font-size:3.300cqw;line-height:1.2;white-space:nowrap;color:#fff6da;text-shadow:0 .08em 0 #1a4f59;background:url(assets/f214b489ae.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 .35cqw .3cqw #4a2c1259)}
-.paper{position:relative;z-index:1;box-sizing:border-box;width:82cqw;margin-left:12.500cqw;padding:2.900cqw;filter:drop-shadow(0 .4cqw .4cqw #6b451d47)}
+.paper{position:relative;z-index:1;box-sizing:border-box;width:82cqw;margin-left:12.500cqw;padding:2.900cqw}
+.paper::after{content:"";position:absolute;z-index:-1;inset:.95cqw;border-radius:7.200cqw;box-shadow:0 .5cqw .8cqw #6b451d66}
+.headfx,.wear.ammo{will-change:transform}.stand>img:not(.wear){will-change:opacity}
 .paper::before{content:"";position:absolute;z-index:2;inset:0;box-sizing:border-box;pointer-events:none;border:0 solid #0000;border-image:url(assets/57c034a96a.webp) 240/8.400cqw stretch}
 
 .paper .shop{border-radius:5cqw}.paper .stand{margin-top:-2.700cqw}
@@ -452,6 +454,7 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 class Component extends DCLogic {
 constructor(p) { super(p); this.state = { open: false, at: 0, still: false, side: 'hide', vol: 0, on: false, sp: 0, n: 7, go: false, cast: 0, cat: 2, it: 1, jump: 0, wait: false }; this.last = 60; this.v = null; this.vid = (el) => { this.v = el; if (el) el.muted = true; }; this.pos = 3; this.to = 3; this.c = null; this.cv = (el) => { this.c = el; }; this.bx = null; this.boomEl = (el) => { this.bx = el; }; }
 componentDidMount() {
+this.warm = setTimeout(() => { this.kept = CATS.flatMap((c) => c[2]).map((it) => { const i = new Image(); i.src = it[1]; if (i.decode) i.decode().catch(() => {}); return i; }); document.querySelectorAll('.stand > img:not(.wear)').forEach((i) => { if (i.decode) i.decode().catch(() => {}); }); }, 1200);
 const v = this.v; if (!v) return;
 this.pl = () => this.setState({ on: true }); this.pa = () => this.setState({ on: false });
 v.addEventListener('play', this.pl); v.addEventListener('pause', this.pa);
@@ -465,7 +468,7 @@ this.io.observe(v);
 if (this.bx) { this.ib = new IntersectionObserver((e) => { const r = e[e.length - 1].intersectionRatio, w = this.state.wait; if (r > .3 && w) this.setState({ wait: false }); else if (r < .02 && !w) this.setState({ wait: true }); }, { threshold: [0, .02, .3, .5] }); this.ib.observe(this.bx); }
 }
 jump(i) { const el = document.querySelector(STOPS[i]); this.jumping = Date.now() + 1200; this.from = null; this.setState({ at: i, open: false }); if (el) el.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: i === 3 ? 'center' : 'start' }); }
-componentWillUnmount() { window.removeEventListener('scroll', this.spot); if (this.io) this.io.disconnect(); if (this.ib) this.ib.disconnect(); if (this.is) this.is.disconnect(); clearTimeout(this.t); cancelAnimationFrame(this.raf); this.dead = true; }
+componentWillUnmount() { window.removeEventListener('scroll', this.spot); clearTimeout(this.warm); if (this.io) this.io.disconnect(); if (this.ib) this.ib.disconnect(); if (this.is) this.is.disconnect(); clearTimeout(this.t); cancelAnimationFrame(this.raf); this.dead = true; }
 setV(n) {
 const v = this.v; n = Math.max(0, Math.min(100, Math.round(n))); if (n) this.last = n;
 this.setState({ vol: n }); if (!v) return;
